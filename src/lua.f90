@@ -202,19 +202,19 @@ module lua
         function lua_getfield_(l, idx, k) bind(c, name='lua_getfield')
             import :: c_char, c_int, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: l
-            integer(c_int),    intent(in), value :: idx
-            character(c_char), intent(in)        :: k
-            integer(c_int)                       :: lua_getfield_
+            type(c_ptr),            intent(in), value :: l
+            integer(c_int),         intent(in), value :: idx
+            character(kind=c_char), intent(in)        :: k
+            integer(c_int)                            :: lua_getfield_
         end function lua_getfield_
 
         ! int lua_getglobal(lua_State *L, const char *name)
         function lua_getglobal_(l, name) bind(c, name='lua_getglobal')
             import :: c_char, c_int, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: l
-            character(c_char), intent(in)        :: name
-            integer(c_int)                       :: lua_getglobal_
+            type(c_ptr),            intent(in), value :: l
+            character(kind=c_char), intent(in)        :: name
+            integer(c_int)                            :: lua_getglobal_
         end function lua_getglobal_
 
         ! int lua_gettable (lua_State *L, int idx)
@@ -291,12 +291,12 @@ module lua
         function lua_load(l, reader, data, chunkname, mode) bind(c, name='lua_load')
             import :: c_char, c_funptr, c_int, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: l
-            type(c_funptr),    intent(in), value :: reader
-            type(c_ptr),       intent(in), value :: data
-            character(c_char), intent(in)        :: chunkname
-            character(c_char), intent(in)        :: mode
-            integer(c_int)                       :: lua_load
+            type(c_ptr),            intent(in), value :: l
+            type(c_funptr),         intent(in), value :: reader
+            type(c_ptr),            intent(in), value :: data
+            character(kind=c_char), intent(in)        :: chunkname
+            character(kind=c_char), intent(in)        :: mode
+            integer(c_int)                            :: lua_load
         end function lua_load
 
         ! int lua_rawget(lua_State *L, int idx)
@@ -409,9 +409,9 @@ module lua
         function lua_pushlstring_(l, s, len) bind(c, name='lua_pushlstring')
             import :: c_char, c_ptr, c_size_t
             implicit none
-            type(c_ptr),       intent(in), value :: l
-            character(c_char), intent(in)        :: s
-            integer(c_size_t), intent(in), value :: len
+            type(c_ptr),            intent(in), value :: l
+            character(kind=c_char), intent(in)        :: s
+            integer(c_size_t),      intent(in), value :: len
             type(c_ptr)                               :: lua_pushlstring_
         end function lua_pushlstring_
 
@@ -419,9 +419,9 @@ module lua
         function lua_pushstring_(l, s) bind(c, name='lua_pushstring')
             import :: c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: l
-            character(c_char), intent(in)        :: s
-            type(c_ptr)                          :: lua_pushstring_
+            type(c_ptr),            intent(in), value :: l
+            character(kind=c_char), intent(in)        :: s
+            type(c_ptr)                               :: lua_pushstring_
         end function lua_pushstring_
 
         ! int lua_pushthread(lua_State *L)
@@ -453,19 +453,19 @@ module lua
         function lual_loadfilex(l, filename, mode) bind(c, name='luaL_loadfilex')
             import :: c_char, c_int, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: l
-            character(c_char), intent(in)        :: filename
-            type(c_ptr),       intent(in), value :: mode
-            integer(c_int)                       :: lual_loadfilex
+            type(c_ptr),            intent(in), value :: l
+            character(kind=c_char), intent(in)        :: filename
+            type(c_ptr),            intent(in), value :: mode
+            integer(c_int)                            :: lual_loadfilex
         end function lual_loadfilex
 
         ! int luaL_loadstring(lua_State *L, const char *s)
         function lual_loadstring_(l, s) bind(c, name='luaL_loadstring')
             import :: c_char, c_int, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: l
-            character(c_char), intent(in)        :: s
-            integer(c_int)                       :: lual_loadstring_
+            type(c_ptr),            intent(in), value :: l
+            character(kind=c_char), intent(in)        :: s
+            integer(c_int)                            :: lual_loadstring_
         end function lual_loadstring_
 
         ! lua_State *luaL_newstate(void)
@@ -604,17 +604,17 @@ module lua
         subroutine lua_setfield_(l, idx, k) bind(c, name='lua_setfield')
             import :: c_char, c_int, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: l
-            integer(c_int),    intent(in), value :: idx
-            character(c_char), intent(in)        :: k
+            type(c_ptr),            intent(in), value :: l
+            integer(c_int),         intent(in), value :: idx
+            character(kind=c_char), intent(in)        :: k
         end subroutine lua_setfield_
 
         ! void lua_setglobal(lua_State *L, const char *name)
         subroutine lua_setglobal_(l, name) bind(c, name='lua_setglobal')
             import :: c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: l
-            character(c_char), intent(in)        :: name
+            type(c_ptr),            intent(in), value :: l
+            character(kind=c_char), intent(in)        :: name
         end subroutine lua_setglobal_
 
         ! void lua_seti(lua_State *L, int idx, lua_Integer n)
@@ -667,10 +667,10 @@ module lua
         subroutine lual_traceback_(l, l1, msg, level) bind(c, name='luaL_traceback')
             import :: c_char, c_int, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: l
-            type(c_ptr),       intent(in), value :: l1
-            character(c_char), intent(in)        :: msg
-            integer(c_int),    intent(in), value :: level
+            type(c_ptr),            intent(in), value :: l
+            type(c_ptr),            intent(in), value :: l1
+            character(kind=c_char), intent(in)        :: msg
+            integer(c_int),         intent(in), value :: level
         end subroutine lual_traceback_
     end interface
 
